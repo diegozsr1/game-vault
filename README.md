@@ -34,13 +34,13 @@ Browse games, search by title, filter by genre or platform, sort results, and ex
 
 ![Home](./screenshots/home.png)
 
-### Game Details
+### Explore
 
-![Details](./screenshots/details.png)
+![Details](./screenshots/explore.png)
 
-### Gallery
+### Gameview
 
-![Gallery](./screenshots/gallery.png)
+![Gallery](./screenshots/game.png)
 
 ---
 
