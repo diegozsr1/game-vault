@@ -1,0 +1,58 @@
+.explore-info {
+    padding: 20px;
+    margin-top: 50px;
+}
+
+.explore-layout {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 20px;
+    gap: 15px;
+}
+
+.explore-content{
+    flex: 1;
+}
+.explore-filter{
+    flex: 0 0 300px;
+}
+
+.search-bar {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: white;
+}
+
+@media (max-width: 768px){
+    .explore-layout{
+        flex-direction: column;
+    }
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.pagination button {
+  padding: .6rem 1.2rem;
+  border: none;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: .9;
+  cursor: not-allowed;
+}

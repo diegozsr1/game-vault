@@ -1,1 +1,28 @@
-<p>filter works!</p>
+<div class="filter-panel">
+  <div class="filter-group">
+    <label for="genre">Genre</label>
+    <select id="genre" (change)="onGenreChange($any($event.target).value)">
+      @for (option of genreOptions(); track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="platform">Platform</label>
+    <select id="platform" (change)="onPlatformChange($any($event.target).value)">
+      @for (option of platformOptions(); track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="ordering">Sort by</label>
+    <select id="ordering" (change)="onOrderingChange($any($event.target).value)">
+      @for (option of orderingsOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+</div>

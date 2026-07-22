@@ -1,0 +1,10 @@
+.games-grid{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.games-grid a {
+    text-decoration: none;
+}

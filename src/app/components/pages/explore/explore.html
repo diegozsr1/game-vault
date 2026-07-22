@@ -1,1 +1,25 @@
-<p>explore works!</p>
+<div class="explore-info">
+    <h2>Explore Games on Game Vault</h2>
+    <p>Discover and explore a vast collection of games across multiple platforms.</p>
+</div>
+<main class="explore-layout">
+    <aside class="explore-filter">
+        <app-filter
+            [genres]="genres()"
+            [platforms]="platforms()"
+            (filtersChange)="onFiltersChange($event)"
+        ></app-filter>
+    </aside>
+    <div class="explore-content">
+        <div class="search-bar">
+            <input type="text" placeholder="Search games..." (input)="onSearchInput($any($event.target).value)">
+        </div>
+        <div class="pagination">
+            <button (click)="previousPage()" [disabled]="!games()?.previous || page() <= 1">Previous</button>
+            <span>Page: {{ page() }}</span>
+            <button (click)="nextPage()" [disabled]="!games()?.next">Next</button>
+        </div>
+        <app-game-grid [games]="games()!"></app-game-grid>
+    </div>
+</main>
+

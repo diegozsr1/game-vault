@@ -1,1 +1,73 @@
-<p>game-view works!</p>
+<div class="banner">
+    <img class="banner-img" src="{{ game()?.background_image_additional }}" alt="Game Banner">
+    <div class="banner-box">
+        <h2>{{ game()?.name }}</h2>
+    </div>
+</div>
+<section class="info-section">
+
+    <h3>About</h3>
+
+    <p class="description">
+        {{ game()?.description_raw }}
+    </p>
+
+    <div class="game-info">
+
+        <div class="info-item">
+            <h4>Developer</h4>
+
+            @for (developer of game()?.developers; track developer.id) {
+                <div class="developer">
+                    <img [src]="developer.image_background" [alt]="developer.name">
+                    <span>{{ developer.name }}</span>
+                </div>
+            }
+        </div>
+
+        <div class="info-item">
+            <h4>Platforms</h4>
+
+            <div class="tags">
+                @for (platform of game()?.platforms; track platform.platform.id) {
+                    <span class="tag">
+                        {{ platform.platform.name }}
+                    </span>
+                }
+            </div>
+        </div>
+
+        <div class="info-item">
+            <h4>Genres</h4>
+
+            <div class="tags">
+                @for (genre of game()?.genres; track genre.id) {
+                    <span class="tag">
+                        {{ genre.name }}
+                    </span>
+                }
+            </div>
+        </div>
+
+        <div class="info-item">
+            <h4>Rating</h4>
+
+            <div class="rating">
+                ⭐ {{ game()?.rating }} / 5
+            </div>
+
+            <small>{{ game()?.ratings_count }} reviews</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="game-screenshots">
+    <h3>Screenshots</h3>
+    <div class="screenshots-grid">
+        @for (screenshot of screenshots(); track screenshot.id) {
+            <img [src]="screenshot.image" [alt]="game()?.name + ' Screenshot'" class="screenshot">
+        }
+    </div>
+</section>

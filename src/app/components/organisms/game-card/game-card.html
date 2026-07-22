@@ -1,0 +1,55 @@
+<article class="game-card">
+
+    <div class="game-image-container">
+
+        <img
+            class="game-image"
+            src="{{ game().background_image }}"
+            alt="{{ game().name }}"
+        >
+
+        <div class="rating-badge">
+           ☆ {{ game().rating }}
+        </div>
+
+    </div>
+
+    <div class="game-content">
+
+        <h3 class="game-title">
+            {{ game().name }}
+        </h3>
+
+        <div class="platforms">
+
+            @for (platform of game().platforms.slice(0, 3); track platform.platform.id) {
+                <span class="platform">
+                    {{ platform.platform.name }}
+                </span>    
+            }
+            @if(game().platforms.length > 3){
+
+                <span class="platform">
+                    +{{ game().platforms.length - 3 }}
+                </span>
+
+            }
+
+        </div>
+
+
+        <div class="game-footer">
+
+            <span class="release">
+                {{ game().released | date: "yyyy" }}
+            </span>
+
+            <span class="genres">
+                {{game().genres.map(genre => genre.name).join(', ')}}
+            </span>
+
+        </div>
+
+    </div>
+
+</article>

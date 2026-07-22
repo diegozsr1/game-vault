@@ -1,1 +1,7 @@
-<p>game-grid works!</p>
+<div class="games-grid">
+    @for (game of games().results; track game.id) {
+        <a [routerLink]="['/game', game.id]">
+            <app-game-card [game]="game"></app-game-card>
+        </a>
+    }
+</div>
