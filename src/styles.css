@@ -17,6 +17,7 @@
     --text-color: #F1F5F9;
     --text-sec: #94A3B8;
     --font-family: 'Inter', sans-serif;
+    --font-title: 'Space Grotesk', sans-serif;
     --font-size: 16px;
     --line-height: 1.5;
     --transition-duration: 0.3s;
@@ -31,5 +32,5 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-title)
 }

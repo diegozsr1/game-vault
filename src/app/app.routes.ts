@@ -7,7 +7,7 @@ export const routes: Routes = [
 
     {path: '', pathMatch: 'full', redirectTo: 'home'},
     {path: 'home', component: Home},
-    {path: 'dashboard', component: Explore},
+    {path: 'explore', component: Explore},
     {path: 'game/:id', component: GameView},
     {path: '**', redirectTo: 'home'}
 

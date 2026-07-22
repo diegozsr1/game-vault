@@ -1,1 +1,9 @@
-<p>header works!</p>
+<header class="header" [class.scrolled]="isScrolled">
+  <div class="header-content">
+    <span class="logo"><a href="/home">Game Vault</a></span>
+    <nav class="nav">
+      <a routerLinkActive="active" [routerLink]="['/home']">Home</a>
+      <a routerLinkActive="active" [routerLink]="['/explore']">Explore</a>
+    </nav>
+  </div>
+</header>
