@@ -1,10 +1,11 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { GameDetail, Screenshot } from '../../../interfaces/i-games.interface';
 import { GameService } from '../../../services/game-service';
+import { ImageModal } from "../../organisms/image-modal/image-modal";
 
 @Component({
   selector: 'app-game-view',
-  imports: [],
+  imports: [ImageModal],
   templateUrl: './game-view.html',
   styleUrl: './game-view.css',
 })
@@ -47,5 +48,19 @@ export class GameView {
     } catch (error) {
       console.error('Error fetching game screenshots:', error);
     }
+  }
+
+  //modal 
+  showModal = signal(false);
+
+  selectedIndex = signal(0);
+
+  openModal(index: number) {
+    this.selectedIndex.set(index);
+    this.showModal.set(true);
+  }
+
+  closeGallery() {
+    this.showModal.set(false);
   }
 }

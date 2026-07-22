@@ -1,0 +1,95 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+
+    z-index: 9999;
+}
+
+.modal {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.modal img {
+    max-width: 80vw;
+    max-height: 80vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 52px;
+    height: 52px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.12);
+    color: white;
+
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.arrow:hover {
+    background: rgba(255,255,255,.25);
+}
+
+.arrow.left {
+    left: -70px;
+}
+
+.arrow.right {
+    right: -70px;
+}
+
+.close {
+    position: absolute;
+
+    top: -60px;
+    right: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.12);
+
+    color: white;
+
+    font-size: 1.2rem;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.close:hover {
+    background: rgba(255,255,255,.25);
+}

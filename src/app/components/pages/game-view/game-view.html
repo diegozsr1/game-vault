@@ -66,8 +66,18 @@
 <section class="game-screenshots">
     <h3>Screenshots</h3>
     <div class="screenshots-grid">
-        @for (screenshot of screenshots(); track screenshot.id) {
-            <img [src]="screenshot.image" [alt]="game()?.name + ' Screenshot'" class="screenshot">
+        @for (screenshot of screenshots(); track screenshot.id; let i = $index) {
+            
+            <img [src]="screenshot.image" [alt]="game()?.name + ' Screenshot'" class="screenshot" (click)="openModal(i)">
+            
         }
     </div>
 </section>
+
+@if (showModal()){
+    <app-image-modal
+        [screenshots]="screenshots()"
+        [initialIndex]="selectedIndex()"
+        (close)="closeGallery()"
+    ></app-image-modal>
+}

@@ -1,0 +1,27 @@
+<div class="overlay" (click)="onClose()">
+
+    <div class="modal" (click)="$event.stopPropagation()">
+
+        <button
+            class="close"
+            (click)="onClose()">
+            ✕
+        </button>
+
+        <button
+            class="arrow left"
+            (click)="prevImage()">
+            ❮
+        </button>
+
+        <img [src]="currentImage()!.image">
+
+        <button
+            class="arrow right"
+            (click)="nextImage()">
+            ❯
+        </button>
+
+    </div>
+
+</div>
