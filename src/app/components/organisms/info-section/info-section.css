@@ -1,0 +1,43 @@
+.info-section {
+  display: flex;
+  justify-content: center;
+}
+
+.info-content {
+  max-width: 640px;
+  text-align: center;
+}
+
+.info-title {
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 1.25rem;
+  color: var(--text-color);
+}
+
+.info-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-sec);
+  margin: 0 0 2rem;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  background-color: var(--primary-color);
+  color: var(--background);
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.cta-button:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+}
