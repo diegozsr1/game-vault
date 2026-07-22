@@ -14,12 +14,18 @@
         <div class="search-bar">
             <input type="text" placeholder="Search games..." (input)="onSearchInput($any($event.target).value)">
         </div>
-        <div class="pagination">
-            <button (click)="previousPage()" [disabled]="!games()?.previous || page() <= 1">Previous</button>
-            <span>Page: {{ page() }}</span>
-            <button (click)="nextPage()" [disabled]="!games()?.next">Next</button>
+        <div class="explore-features">
+            <div class="view">
+                <button (click)="viewMode.set('grid')">Grid</button>
+                <button (click)="viewMode.set('list')">List</button>
+            </div>
+            <div class="pagination">
+                <button (click)="previousPage()" [disabled]="!games()?.previous || page() <= 1">Previous</button>
+                <span>Page: {{ page() }}</span>
+                <button (click)="nextPage()" [disabled]="!games()?.next">Next</button>
+            </div>
         </div>
-        <app-game-grid [games]="games()!"></app-game-grid>
+        <app-game-grid [games]="games()!" [viewMode]="viewMode()"></app-game-grid>
     </div>
 </main>
 

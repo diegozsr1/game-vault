@@ -12,4 +12,6 @@ import { RouterLink } from "@angular/router";
 })
 export class GameGrid {
   games = input.required<GameListResponse>();
+
+  viewMode = input.required<'grid' | 'list'>();
 }

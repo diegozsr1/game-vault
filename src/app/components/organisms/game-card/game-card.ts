@@ -10,4 +10,5 @@ import { DatePipe } from '@angular/common';
 })
 export class GameCard {
   game = input.required<Game>();
+  viewMode = input.required<'grid' | 'list'>();
 }

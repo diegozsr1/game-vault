@@ -29,6 +29,8 @@ export class Explore {
   genres = signal<Genre[]>([]);
   platforms = signal<PlatformDetails[]>([]);
 
+  viewMode = signal<'grid' | 'list'>('grid');
+
   private searchTimeOut?: ReturnType<typeof setTimeout>;
   
   constructor() {

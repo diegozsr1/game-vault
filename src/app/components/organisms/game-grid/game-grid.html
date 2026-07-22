@@ -1,7 +1,7 @@
-<div class="games-grid">
+<div class="games" [class.list]="viewMode() === 'list'">
     @for (game of games().results; track game.id) {
         <a [routerLink]="['/game', game.id]">
-            <app-game-card [game]="game"></app-game-card>
+            <app-game-card  [game]="game" [viewMode]="viewMode()"></app-game-card>
         </a>
     }
 </div>
