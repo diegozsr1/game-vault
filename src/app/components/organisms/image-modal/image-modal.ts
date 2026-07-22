@@ -1,4 +1,4 @@
-import { Component, computed, effect, input, output, signal } from '@angular/core';
+import { Component, computed, effect, HostListener, input, output, signal } from '@angular/core';
 import { Screenshot } from '../../../interfaces/i-games.interface';
 
 @Component({
@@ -39,5 +39,16 @@ export class ImageModal {
 
   onClose() {
     this.close.emit();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    if (event.key === 'ArrowRight') {
+      this.nextImage();
+    } else if (event.key === 'ArrowLeft') {
+      this.prevImage();
+    } else if (event.key === 'Escape') {
+      this.onClose();
+    }
   }
 }
